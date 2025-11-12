@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import imgImage155 from "./assets/loaf-bg.png";
-import { Logo } from "./assets/logo";
+import gifLogo from "./assets/logo.gif";
 import imgIPhone13Mini2 from "./assets/mobile.png";
 
 const WAITLIST_ENDPOINT = import.meta.env.VITE_WAITLIST_ENDPOINT;
@@ -25,6 +25,12 @@ export default function App() {
       }
     };
   }, []);
+
+  const [gifSeed, setGifSeed] = useState(0);
+
+  const handleGifReplay = () => {
+    setGifSeed((prev) => prev + 1);
+  };
 
   const handleSubmit = async () => {
     if (!email) {
@@ -107,7 +113,7 @@ export default function App() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: 0.3 }}>
         <div className="flex items-center gap-4">
-          <div className="font-normal hidden lg:block text-xl xl:text-3xl text-black text-center text-nowrap">
+          <div className="font-normal hidden xl:block text-xl xl:text-3xl text-black text-center text-nowrap">
             <p className="leading-[1.2] whitespace-pre">Follow us on</p>
           </div>
           <div className="relative w-5 h-5">
@@ -117,9 +123,9 @@ export default function App() {
       </motion.a>
 
       {/* Main content */}
-      <div className="absolute content-stretch flex flex-col gap-[40px] md:gap-[60px] lg:gap-[90px] items-center left-1/2 top-[30px] md:top-[40px]  translate-x-[-50%] w-[90%] max-w-[777px] px-4">
+      <div className="absolute content-stretch flex flex-col gap-[40px] md:gap-[60px] xl:gap-[90px] items-center left-1/2 top-[30px] md:top-[40px]  translate-x-[-50%] w-[90%] max-w-[777px] px-4">
         {/* Logo and Hero Section */}
-        {/* md:gap-[40px] lg:gap-[50px] */}
+        {/* md:gap-[40px] xl:gap-[50px] */}
 
         <motion.div
           className="content-stretch flex flex-col gap-[30px] items-center relative shrink-0 w-full"
@@ -128,20 +134,25 @@ export default function App() {
           transition={{ duration: 0.8 }}>
           {/* Logo */}
           <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
-            <Logo />
+            <img
+              src={`${gifLogo}?seed=${gifSeed}`}
+              alt="Logo"
+              className="max-w-none object-contain w-25"
+              onMouseEnter={handleGifReplay}
+            />
           </div>
 
           {/* Hero Text */}
           <motion.div
-            className="content-stretch flex flex-col gap-[20px] md:gap-[25px] lg:gap-[30.849px] items-center not-italic relative shrink-0 text-black text-center w-full"
+            className="content-stretch flex flex-col gap-[20px] md:gap-[25px] xl:gap-[30.849px] items-center not-italic relative shrink-0 text-black text-center w-full"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}>
-            <div className="flex flex-col font-semibold justify-center leading-[1.15] min-w-full relative shrink-0 text-[32px] md:text-[56px] lg:text-[82.265px] w-[min-content]">
+            <div className="flex flex-col font-semibold justify-center leading-[1.15] min-w-full relative shrink-0 text-[32px] md:text-[56px] xl:text-[82.265px] w-[min-content]">
               <p className="mb-0">The banking app</p>
               <p>that pays you!</p>
             </div>
-            <p className="font-normal leading-[1.5] relative shrink-0 text-[16px] md:text-[22px] lg:text-[28.914px] w-full max-w-3xl px-4">
+            <p className="font-normal leading-[1.5] relative shrink-0 text-[16px] md:text-[22px] xl:text-[28.914px] w-full max-w-3xl px-4">
               Enabling everyday individuals access real onchain wealth and
               opportunities using their local currency.
             </p>
@@ -155,7 +166,7 @@ export default function App() {
               className="bg-black box-border content-stretch flex gap-[10px] items-center justify-center px-[20px] md:px-[30px] py-[12px] md:py-[18px] relative rounded-full cursor-pointer hover:bg-gray-900 transition-colors"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}>
-              <p className="font-normal leading-[normal] flex items-center gap-2 relative shrink-0 text-[18px] md:text-[24px] lg:text-[30px] text-nowrap text-white whitespace-pre">
+              <p className="font-normal leading-[normal] flex items-center gap-2 relative shrink-0 text-[18px] md:text-[24px] xl:text-[30px] text-nowrap text-white whitespace-pre">
                 Get onboard <IconChevronRight />
               </p>
             </motion.button>
@@ -176,7 +187,7 @@ export default function App() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
-                className="font-normal leading-[normal] relative shrink-0 text-[18px] md:text-[24px] lg:text-[30px] text-black text-nowrap whitespace-pre bg-transparent border-none outline-none placeholder:text-black flex-1 px-3 md:px-0"
+                className="font-normal leading-[normal] relative shrink-0 text-[18px] md:text-[24px] xl:text-[30px] text-black text-nowrap whitespace-pre bg-transparent border-none outline-none placeholder:text-black flex-1 px-3 md:px-0"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     handleSubmit();
@@ -189,7 +200,7 @@ export default function App() {
                 disabled={isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}>
-                <p className="font-normal leading-[normal] relative shrink-0 text-[18px] md:text-[24px] lg:text-[30px] text-nowrap text-white whitespace-pre">
+                <p className="font-normal leading-[normal] relative shrink-0 text-[18px] md:text-[24px] xl:text-[30px] text-nowrap text-white whitespace-pre">
                   {isSubmitting ? "Submitting..." : "Join waitlist"}
                 </p>
               </motion.button>
@@ -200,7 +211,7 @@ export default function App() {
             <motion.div
               className="bg-black box-border content-stretch flex gap-[10px] items-center justify-center px-[20px] md:px-[30px] py-[12px] md:py-[18px] relative rounded-2xl hover:bg-gray-900 transition-colors shadow-lg"
               whileHover={{ scale: 1.02 }}>
-              <p className="font-normal leading-[normal] flex items-center gap-2 relative shrink-0 text-[18px] md:text-[24px] lg:text-[30px] text-nowrap text-white whitespace-pre-wrap w-full text-center">
+              <p className="font-normal leading-[normal] flex items-center gap-2 relative shrink-0 text-[18px] md:text-[24px] xl:text-[30px] text-nowrap text-white whitespace-pre-wrap w-full text-center">
                 Thank you! Your submission has been received! 🎉
               </p>
             </motion.div>
@@ -227,25 +238,25 @@ export default function App() {
           {/* Stats Box */}
 
           <motion.div
-            className="absolute bottom-14 bg-white box-border content-stretch flex flex-cols md:flex-row gap-[20px] md:gap-[30px] lg:gap-[50.916px] items-center mt-[300px]s md:mt-[420px]s lg:mt-[500px]s xl:mt-[600px]s mx-auto px-[25px] md:px-[35px] lg:px-[50px] py-[20px] md:py-[25px] lg:py-[30px]  rounded-[20px] md:rounded-[25px] lg:rounded-[30px] scale-[0.7] md:scale-[0.85] lg:scale-100"
+            className="absolute bottom-14 bg-white box-border content-stretch flex flex-cols md:flex-row gap-[20px] md:gap-[30px] xl:gap-[50.916px] items-center mt-[300px]s md:mt-[420px]s xl:mt-[500px]s xl:mt-[600px]s mx-auto px-[25px] md:px-[35px] xl:px-[50px] py-[20px] md:py-[25px] xl:py-[30px]  rounded-[20px] md:rounded-[25px] xl:rounded-[30px] scale-[0.7] md:scale-[0.85] xl:scale-100"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
             whileHover={{ y: -5 }}>
             <div
               aria-hidden="true"
-              className="absolute border-2 border-black border-solid inset-[-2px] pointer-events-none rounded-[22px] md:rounded-[27px] lg:rounded-[32px] shadow-[10px_10px_0px_0px_#000000]"
+              className="absolute border-2 border-black border-solid inset-[-2px] pointer-events-none rounded-[22px] md:rounded-[27px] xl:rounded-[32px] shadow-[10px_10px_0px_0px_#000000]"
             />
 
             {/* Interest rate */}
             <div className="content-stretch flex flex-col gap-[5.092px] items-start md:items-center justify-center relative shrink-0">
-              <div className="flex flex-col font-normal justify-center leading-[0] relative shrink-0 text-[24px] md:text-[27px] lg:text-[30.55px] text-black text-nowrap">
+              <div className="flex flex-col font-normal justify-center leading-[0] relative shrink-0 text-[24px] md:text-[27px] xl:text-[30.55px] text-black text-nowrap">
                 <p className="leading-[normal] whitespace-pre">
                   10% interest rate
                 </p>
               </div>
               <div className="content-stretch flex gap-[8.164px] items-center justify-center relative shrink-0">
-                <div className="flex flex-col font-normal justify-center leading-[0] relative shrink-0 text-[#6c6c6c] text-[20px] md:text-[22px] lg:text-[25.458px] text-nowrap">
+                <div className="flex flex-col font-normal justify-center leading-[0] relative shrink-0 text-[#6c6c6c] text-[20px] md:text-[22px] xl:text-[25.458px] text-nowrap">
                   <p className="leading-[normal] whitespace-pre">
                     Real world opportunities
                   </p>
@@ -258,12 +269,12 @@ export default function App() {
 
             {/* Countries */}
             <div className="content-stretch flex flex-col font-normal gap-[10.886px] items-start md:items-end justify-center leading-[0] relative shrink-0 text-nowrap">
-              <div className="flex flex-col justify-center relative shrink-0 text-[24px] md:text-[27px] lg:text-[30.55px] text-black">
+              <div className="flex flex-col justify-center relative shrink-0 text-[24px] md:text-[27px] xl:text-[30.55px] text-black">
                 <p className="leading-[normal] text-nowrap whitespace-pre">
                   100+ countries
                 </p>
               </div>
-              <div className="flex flex-col justify-center relative shrink-0 text-[#6c6c6c] text-[20px] md:text-[22px] lg:text-[25.458px]">
+              <div className="flex flex-col justify-center relative shrink-0 text-[#6c6c6c] text-[20px] md:text-[22px] xl:text-[25.458px]">
                 <p className="leading-[normal] text-nowrap whitespace-pre">
                   Send money globally
                 </p>
